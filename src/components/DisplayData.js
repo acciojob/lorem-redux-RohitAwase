@@ -1,6 +1,10 @@
-import React,{useEffect} from 'react'
-import { useSelector,useDispatch } from 'react-redux'
-import { fetchDataStart,fetchDataSuccess, fetchDataError } from '../redux/fetchDataSlice'
+import React, { useEffect } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import {
+  fetchDataStart,
+  fetchDataSuccess,
+  fetchDataError,
+} from "../redux/fetchDataSlice";
 
 const DisplayData = () => {
   const { data, loading, error } = useSelector((state) => state.fetchData);
@@ -10,7 +14,7 @@ const DisplayData = () => {
     const fetchData = async () => {
       dispatch(fetchDataStart());
       try {
-        const response = await fetch('https://jsonplaceholder.typicode.com/posts');
+        const response = await fetch("https://api.lorem.com/ipsum");
         const data = await response.json();
         dispatch(fetchDataSuccess(data));
       } catch (error) {
@@ -25,14 +29,14 @@ const DisplayData = () => {
     <div>
       {loading && <p>Loading...</p>}
       {error && <p>Error: {error}</p>}
-      {data && 
-      <article>
-        {data.map((item) => (
-          <><h3 key={item.id}>{item.title}</h3><p>{item.body}</p></>
-        ))}
-      </article>}
+      {data && (
+        <article>
+          <h3>{data.title}</h3>
+          <p>{data.body}</p>
+        </article>
+      )}
     </div>
-  )
-}
+  );
+};
 
-export default DisplayData
+export default DisplayData;
